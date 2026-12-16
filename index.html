@@ -73,8 +73,8 @@
   .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
   .section h2{font-size:clamp(27px,5vw,40px);letter-spacing:-.5px}
   .found{color:var(--muted);font-weight:600;font-size:15px}
-  .deals{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  @media(min-width:861px){.deals{grid-template-columns:repeat(4,1fr)}}
+  .deals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:861px){.deals{grid-template-columns:repeat(4,1fr);gap:16px}}
   .deal-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:.15s}
   .deal-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(76,29,149,.14)}
   .deal-card img{width:92px;height:92px;object-fit:cover;border-radius:14px;flex-shrink:0}
@@ -96,27 +96,25 @@
   .filter-bar select{flex:1;min-width:180px;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;font-family:inherit;background:#fff;outline:none}
 
   /* Products */
-  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:12px}
-  @media(min-width:861px){.products{grid-template-columns:repeat(4,1fr)}}
-  .product{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:12px}
+  @media(min-width:861px){.products{grid-template-columns:repeat(4,1fr);gap:16px}}
+  .product{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
   .product:hover{box-shadow:0 12px 30px rgba(76,29,149,.15);transform:translateY(-3px)}
-  .product-image{position:relative;height:205px;background:linear-gradient(140deg,#ede9fe,#fce7f3);display:grid;place-items:center;font-size:64px}
-  .product-image img{position:absolute;inset:0}
-  .product-image img{width:100%;height:100%;object-fit:cover;display:block}
-  .badge{position:absolute;top:11px;left:11px;background:var(--yellow);font-weight:900;font-size:13px;border-radius:8px;padding:4px 10px}
-  .badge.new{background:var(--accent);color:#fff}
-  .product-info{padding:15px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .product-cat{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--brand);text-transform:uppercase}
-  .product h3{font-size:16px;line-height:1.35}
-  .product-desc{color:var(--muted);font-size:13px;line-height:1.55;flex:1}
-  .price-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-  .price{font-weight:900;font-size:20px}
-  .price.ask{font-size:14.5px;color:var(--brand-dark)}
-  .old-price{color:var(--muted);text-decoration:line-through;font-weight:700;font-size:14.5px}
-  .order-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-  .add-btn{background:var(--navy);color:#fff;border:none;padding:12px 4px;border-radius:11px;font-weight:800;font-size:13.5px}
-  .buy-btn{background:var(--brand);color:#fff;border:none;padding:12px 4px;border-radius:11px;font-weight:800;font-size:13.5px}
-  .buy-btn:hover{background:var(--brand-dark)}
+  .product-image{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;font-size:64px}
+  .product-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .off-badge{position:absolute;top:8px;right:8px;width:58px;height:58px;border-radius:50%;background:#f97316;color:#fff;font-weight:900;font-size:16px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(249,115,22,.45);z-index:2}
+  .badge{position:absolute;top:10px;left:10px;background:var(--brand);color:#fff;font-weight:900;font-size:11px;border-radius:8px;padding:4px 8px;z-index:2}
+  .product-info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .sku-row{font-size:12px;font-weight:900;letter-spacing:1px}
+  .sku-row .sku{color:#0284c7}
+  .sku-row .brand-name{color:var(--muted);margin-left:8px;text-transform:uppercase}
+  .product h3{font-size:16.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+  .old-price{color:var(--muted);text-decoration:line-through;font-weight:700;font-size:15px}
+  .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .price-tag{background:#fde047;color:#111827;font-weight:900;font-size:23px;padding:3px 12px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+  .cart-btn{background:var(--navy);color:#fff;border:none;width:52px;height:46px;border-radius:11px;font-size:21px;flex-shrink:0}
+  .order-now{background:#f97316;color:#fff;border:none;padding:14px 4px;border-radius:11px;font-weight:900;font-size:16.5px;margin-top:4px}
+  .order-now:hover{background:#ea580c}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:46px 0;font-size:16px;line-height:1.8}
 
   /* How / FAQ / social */
@@ -411,7 +409,7 @@ const PRODUCTS = [
     "id": 1,
     "name": "Bidya Sagor Intelligence Talking Book – 100+ Educational Contents | Rechargeable Interactive Learning Book for Kids",
     "price": 850,
-    "oldPrice": null,
+    "oldPrice": 1100,
     "badge": "Trending",
     "category": "kids",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -421,7 +419,7 @@ const PRODUCTS = [
     "id": 2,
     "name": "2-in-1 USB Starry Sky Galaxy Projector Night Light – 360° Flexible LED Projection Lamp for Bedroom Home Decoration",
     "price": 1200,
-    "oldPrice": null,
+    "oldPrice": 2200,
     "badge": "Trending",
     "category": "home",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -431,7 +429,7 @@ const PRODUCTS = [
     "id": 3,
     "name": "XG88 Pro Wireless Bluetooth Smart Sunglasses with Hands-Free Calling & Music Playback",
     "price": 900,
-    "oldPrice": null,
+    "oldPrice": 1700,
     "badge": "Trending",
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -441,7 +439,7 @@ const PRODUCTS = [
     "id": 4,
     "name": "Premium Solid Color Pullover Hoodie for Men (Without Print) – Solid Colour",
     "price": 750,
-    "oldPrice": null,
+    "oldPrice": 900,
     "badge": "Winning",
     "category": "fashion",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -451,7 +449,7 @@ const PRODUCTS = [
     "id": 5,
     "name": "Hoco M105 Sharp, wired gaming earphones with mic Original Base",
     "price": 650,
-    "oldPrice": null,
+    "oldPrice": 800,
     "badge": "Winning",
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -461,7 +459,7 @@ const PRODUCTS = [
     "id": 6,
     "name": "Solar Interaction Wall Lamp",
     "price": 600,
-    "oldPrice": null,
+    "oldPrice": 700,
     "badge": "Trending",
     "category": "home",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -471,7 +469,7 @@ const PRODUCTS = [
     "id": 7,
     "name": "Portable Electric Kettle",
     "price": 900,
-    "oldPrice": null,
+    "oldPrice": 1200,
     "badge": "Winning",
     "category": "home",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -481,7 +479,7 @@ const PRODUCTS = [
     "id": 8,
     "name": "Plextone RX3 PLUS Wired Gaming Earphone",
     "price": 1150,
-    "oldPrice": null,
+    "oldPrice": 1450,
     "badge": "Winning",
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -491,7 +489,7 @@ const PRODUCTS = [
     "id": 9,
     "name": "5M Waterproof Outdoor USB 5V ARGB Neon Rope Light",
     "price": 1250,
-    "oldPrice": null,
+    "oldPrice": 2250,
     "badge": "Winning",
     "category": "home",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -501,7 +499,7 @@ const PRODUCTS = [
     "id": 10,
     "name": "Mini Body Massage Gun SL-720 (original Version)",
     "price": 850,
-    "oldPrice": null,
+    "oldPrice": 1250,
     "badge": "Trending",
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -511,7 +509,7 @@ const PRODUCTS = [
     "id": 11,
     "name": "High neck Black and Off-White",
     "price": 650,
-    "oldPrice": null,
+    "oldPrice": 900,
     "badge": null,
     "category": "fashion",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -521,7 +519,7 @@ const PRODUCTS = [
     "id": 12,
     "name": "VENUM Premium 3-in-1 Combo – Hoodie, Drop Shoulder T-Shirt & High Neck",
     "price": 1550,
-    "oldPrice": null,
+    "oldPrice": 1600,
     "badge": null,
     "category": "fashion",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -531,7 +529,7 @@ const PRODUCTS = [
     "id": 13,
     "name": "VEN-DENS VD-PB030 10000mAh Wireless Power Bank with Magsafe",
     "price": 1700,
-    "oldPrice": null,
+    "oldPrice": 2000,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -541,7 +539,7 @@ const PRODUCTS = [
     "id": 14,
     "name": "X9 Handhole Game Console black hawk",
     "price": 3550,
-    "oldPrice": null,
+    "oldPrice": 6500,
     "badge": null,
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -551,7 +549,7 @@ const PRODUCTS = [
     "id": 15,
     "name": "Hoco GA6 Glacier AI Semiconductor Mobile Cooler",
     "price": 1250,
-    "oldPrice": null,
+    "oldPrice": 1450,
     "badge": null,
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -561,7 +559,7 @@ const PRODUCTS = [
     "id": 16,
     "name": "J36 Ultra Retro Handheld Game Console (100% Original)",
     "price": 4500,
-    "oldPrice": null,
+    "oldPrice": 7500,
     "badge": null,
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -571,7 +569,7 @@ const PRODUCTS = [
     "id": 17,
     "name": "P6 Retro Game Console with 620 Classic Games & TV Support",
     "price": 2300,
-    "oldPrice": null,
+    "oldPrice": 3200,
     "badge": null,
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -581,7 +579,7 @@ const PRODUCTS = [
     "id": 18,
     "name": "10M ARGB Neon Rope Light – App & Remote Control(original)",
     "price": 2550,
-    "oldPrice": null,
+    "oldPrice": 3400,
     "badge": null,
     "category": "home",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -591,7 +589,7 @@ const PRODUCTS = [
     "id": 19,
     "name": "K8 Wireless Earbuds",
     "price": 500,
-    "oldPrice": null,
+    "oldPrice": 700,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -601,7 +599,7 @@ const PRODUCTS = [
     "id": 20,
     "name": "Ven-Dens 50000mAh VD-PB063 22.5W Fast Charging Power Bank with Digital Display & Built-in Cables",
     "price": 2700,
-    "oldPrice": null,
+    "oldPrice": 3550,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -611,7 +609,7 @@ const PRODUCTS = [
     "id": 21,
     "name": "Zepter Kitchen Knife Set 6 Pcs (original)",
     "price": 850,
-    "oldPrice": null,
+    "oldPrice": 1050,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -621,7 +619,7 @@ const PRODUCTS = [
     "id": 22,
     "name": "M88 LED Video Light",
     "price": 650,
-    "oldPrice": null,
+    "oldPrice": 700,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -631,7 +629,7 @@ const PRODUCTS = [
     "id": 23,
     "name": "A89 Plus Watch Combo",
     "price": 1300,
-    "oldPrice": null,
+    "oldPrice": 1800,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -641,7 +639,7 @@ const PRODUCTS = [
     "id": 24,
     "name": "OLAX M100 Power Bank WiFi Router",
     "price": 3200,
-    "oldPrice": null,
+    "oldPrice": 4150,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -651,7 +649,7 @@ const PRODUCTS = [
     "id": 25,
     "name": "Siren Alarm Lock For Security",
     "price": 700,
-    "oldPrice": null,
+    "oldPrice": 800,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -661,7 +659,7 @@ const PRODUCTS = [
     "id": 26,
     "name": "Chest Strap Mount",
     "price": 750,
-    "oldPrice": null,
+    "oldPrice": 1200,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -671,7 +669,7 @@ const PRODUCTS = [
     "id": 27,
     "name": "MiLi MiTag Android and iphone Device – Compatible with Google's Find My Device",
     "price": 950,
-    "oldPrice": null,
+    "oldPrice": 1500,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -681,7 +679,7 @@ const PRODUCTS = [
     "id": 28,
     "name": "3D LED Digital Clock",
     "price": 800,
-    "oldPrice": null,
+    "oldPrice": 1150,
     "badge": null,
     "category": "home",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -691,7 +689,7 @@ const PRODUCTS = [
     "id": 29,
     "name": "JIO 4G LTE Mobile WiFi Hotspot Portable Router",
     "price": 1650,
-    "oldPrice": null,
+    "oldPrice": 2550,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -701,7 +699,7 @@ const PRODUCTS = [
     "id": 30,
     "name": "JBL Boombox 4 Mini Wireless Speaker",
     "price": 1650,
-    "oldPrice": null,
+    "oldPrice": 2400,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -711,7 +709,7 @@ const PRODUCTS = [
     "id": 31,
     "name": "M25 Two-in-One Split Wireless DJ Speaker",
     "price": 1400,
-    "oldPrice": null,
+    "oldPrice": 1800,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -721,7 +719,7 @@ const PRODUCTS = [
     "id": 32,
     "name": "R36s Retro Handheld Gaming Console",
     "price": 3300,
-    "oldPrice": null,
+    "oldPrice": 4500,
     "badge": null,
     "category": "audio",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -731,7 +729,7 @@ const PRODUCTS = [
     "id": 33,
     "name": "New Aura Men's Watch With Arabic Numerals - Matte Black",
     "price": 450,
-    "oldPrice": null,
+    "oldPrice": 500,
     "badge": null,
     "category": "fashion",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -741,7 +739,7 @@ const PRODUCTS = [
     "id": 34,
     "name": "Millionare Sunglass",
     "price": 700,
-    "oldPrice": null,
+    "oldPrice": 1300,
     "badge": null,
     "category": "fashion",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -751,7 +749,7 @@ const PRODUCTS = [
     "id": 35,
     "name": "Android Smart Projector HY300 4K (Original)",
     "price": 4300,
-    "oldPrice": null,
+    "oldPrice": 6300,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -761,7 +759,7 @@ const PRODUCTS = [
     "id": 36,
     "name": "Mobile Phone Waterproof Box Bathroom Shower Phone Placement Box",
     "price": 550,
-    "oldPrice": null,
+    "oldPrice": 750,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -771,7 +769,7 @@ const PRODUCTS = [
     "id": 37,
     "name": "wgp mini ups 5/9/12v upgraded original 10,400mah",
     "price": 1800,
-    "oldPrice": null,
+    "oldPrice": 1850,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -781,7 +779,7 @@ const PRODUCTS = [
     "id": 38,
     "name": "Data Cable Set",
     "price": 500,
-    "oldPrice": null,
+    "oldPrice": 550,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -791,7 +789,7 @@ const PRODUCTS = [
     "id": 39,
     "name": "TOKQI M01 Handheld 3-Axis Gimbal",
     "price": 6150,
-    "oldPrice": null,
+    "oldPrice": 7250,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -801,7 +799,7 @@ const PRODUCTS = [
     "id": 40,
     "name": "Ultra S9 Android Smart Watch",
     "price": 3850,
-    "oldPrice": null,
+    "oldPrice": 5400,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -811,7 +809,7 @@ const PRODUCTS = [
     "id": 41,
     "name": "Cordless Electric Screwdriver Tool Kit",
     "price": 1200,
-    "oldPrice": null,
+    "oldPrice": 1850,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -821,7 +819,7 @@ const PRODUCTS = [
     "id": 42,
     "name": "Memo CX07 Magnetic Phone Cooler Fan",
     "price": 1200,
-    "oldPrice": null,
+    "oldPrice": 1300,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -831,7 +829,7 @@ const PRODUCTS = [
     "id": 43,
     "name": "MEMO CX12 Magnetic Phone Cooler Fan",
     "price": 1650,
-    "oldPrice": null,
+    "oldPrice": 2200,
     "badge": null,
     "category": "smart",
     "description": "Cash on delivery-te sara deshe home delivery. Order korte cart-e add korun ba Facebook-e message korun.",
@@ -872,17 +870,32 @@ function goSlide(i){
 }
 slideTimer = setInterval(() => goSlide((slideIdx + 1) % SLIDES.length), 4500);
 
+
+function brandOf(p){ const w = p.name.replace(/[^A-Za-z0-9\- ]/g,"").trim().split(/\s+/); return (w[0]||"Sellora").slice(0,14); }
+function cardHTML(p){
+  const off = discount(p);
+  return `
+    <article class="product">
+      <div class="product-image">
+        <span>🛍️</span><img src="${p.imageUrl}" alt="${p.name}" loading="lazy" onerror="this.remove()">
+        ${p.badge ? `<span class="badge">${p.badge==='Trending'?'🔥 TRENDING':'🏆 WINNING'}</span>` : ""}
+        ${off ? `<span class="off-badge">-${off}%</span>` : ""}
+      </div>
+      <div class="product-info">
+        <div class="sku-row"><span class="sku">SB-${100+p.id}</span><span class="brand-name">${brandOf(p)}</span></div>
+        <h3>${p.name}</h3>
+        ${p.oldPrice ? `<span class="old-price">${taka(p.oldPrice)}</span>` : ""}
+        <div class="price-row">
+          <span class="price-tag">${taka(p.price)}</span>
+          <button class="cart-btn" onclick="addToCart(${p.id})" aria-label="Add to cart">🛒</button>
+        </div>
+        <button class="order-now" onclick="buyNow(${p.id})">Order now</button>
+      </div>
+    </article>`;
+}
+
 /* Deals */
-$("dealGrid").innerHTML = [...PRODUCTS].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)).slice(0, 8).map(p => `
-  <div class="deal-card" onclick="buyNow(${p.id})">
-    <img src="${p.imageUrl}" alt="${p.name}" onerror="this.style.visibility='hidden'">
-    <div>
-      <span class="deal-tag">${p.badge==='Trending'?'🔥 TRENDING':p.badge==='Winning'?'🏆 WINNING':'🏷️ DEAL'}</span><br>
-      ${discount(p) ? `<span class="deal-off">-${discount(p)}%</span>` : ""}
-      <h3>${p.name}</h3>
-      <p class="deal-price ${p.price?'':'ask'}">${p.price ? taka(p.price) : "Dam jante message korun"}</p>
-    </div>
-  </div>`).join("");
+$("dealGrid").innerHTML = [...PRODUCTS].filter(p=>p.badge).slice(0, 8).map(cardHTML).join("");
 
 /* Categories */
 function catCount(id){ return id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === id).length; }
@@ -912,7 +925,7 @@ function setSort(v){ sortBy = v; renderProducts(); }
 function visibleProducts(){
   let list = PRODUCTS.filter(p =>
     (activeCategory === "all" || p.category === activeCategory) &&
-    (p.name.toLowerCase().includes(searchText) || p.desc.toLowerCase().includes(searchText)));
+    (p.name.toLowerCase().includes(searchText) || (p.description||'').toLowerCase().includes(searchText)));
   if(sortBy === "price-low")  list.sort((a,b) => (a.price ?? 1e12) - (b.price ?? 1e12));
   if(sortBy === "price-high") list.sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
   if(sortBy === "name")       list.sort((a,b) => a.name.localeCompare(b.name));
@@ -921,27 +934,7 @@ function visibleProducts(){
 function renderProducts(){
   const list = visibleProducts();
   $("foundCount").textContent = list.length + " products found";
-  $("productGrid").innerHTML = list.length ? list.map(p => `
-    <article class="product">
-      <div class="product-image">
-        <span>🛍️</span><img src="${p.imageUrl}" alt="${p.name}" loading="lazy" onerror="this.remove()">
-        ${p.badge ? `<span class="badge ${p.badge==='Trending'?'new':''}">${p.badge==='Trending'?'🔥 TRENDING':'🏆 WINNING'}</span>`
-          : discount(p) ? `<span class="badge">-${discount(p)}%</span>` : `<span class="badge new">NEW</span>`}
-      </div>
-      <div class="product-info">
-        <span class="product-cat">${catName(p.category)}</span>
-        <h3>${p.name}</h3>
-        <p class="product-desc">${p.desc}</p>
-        <div class="price-row">
-          <span class="price ${p.price?'':'ask'}">${p.price ? taka(p.price) : "Dam jante message korun"}</span>
-          ${p.oldPrice && p.price ? `<span class="old-price">${taka(p.oldPrice)}</span>` : ""}
-        </div>
-        <div class="order-row">
-          <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
-          <button class="buy-btn" onclick="buyNow(${p.id})">Order Korun</button>
-        </div>
-      </div>
-    </article>`).join("")
+  $("productGrid").innerHTML = list.length ? list.map(cardHTML).join("")
   : `<p class="empty">😕 Ei naam e kono product pawa jayni.<br>Onno naam diye khujun ba Facebook Page-e message korun.</p>`;
 }
 
