@@ -386,7 +386,7 @@
   <div class="modal-card">
     <div id="checkoutForm">
       <h3>Order with Cash on Delivery</h3>
-      <p class="hint">Fill in your details. When you confirm, your order message will be copied and our Facebook Page will open — paste it in Messenger to complete your order. We will confirm before dispatch.</p>
+      <p class="hint">Fill in your details and confirm — your order will be submitted directly to us. We will call to confirm before dispatch.</p>
       <div class="summary" id="orderSummary"></div>
       <div class="field"><label for="custName">Full Name *</label>
         <input id="custName" type="text" placeholder="e.g. Md. Rahim Uddin" autocomplete="name">
@@ -420,8 +420,8 @@
       </div>
     </div>
     <div class="done-box" id="doneBox">
-      <div class="tick">✅</div><h3>Order Message Ready!</h3>
-      <p>Your order message has been copied and our Facebook Page has opened.<br><b>Paste</b> it in Messenger and send — we will confirm your order.</p>
+      <div class="tick">✅</div><h3>Order Submitted Successfully!</h3>
+      <p>Thank you! Your order has been received.<br>We will call you to confirm before dispatch. Please keep your phone available.</p>
       <div class="modal-actions">
         <a class="btn btn-fb" data-link="facebook" href="#" target="_blank" rel="noopener" style="text-align:center">Open Facebook Page</a>
         <button class="copy-btn" onclick="closeCheckout()">Close</button>
@@ -1088,12 +1088,33 @@ async function copyText(text){
 }
 async function submitOrder(){
   const d = validateForm(); if(!d) return;
-  const copied = await copyText(buildOrderMessage(d));
-  window.open(CONFIG.facebook, "_blank");
-  $("checkoutForm").style.display = "none";
-  $("doneBox").style.display = "block";
-  if(!copied) showToast("⚠️ Copy failed — please screenshot the order message and send it to our Page");
-  cart = {}; renderCart();
+  const btn = $("confirmBtn"); btn.disabled = true; btn.textContent = "Submitting order...";
+  const payload = {
+    name: d.name, phone: d.phone, district: d.district, thana: d.thana,
+    address: d.address, email: d.email, note: d.note,
+    products: orderLines(), subtotal: cartPrice(),
+    deliveryArea: deliveryArea === "dhaka" ? "Inside Dhaka City" : "Outside Dhaka City",
+    deliveryCharge: deliveryCharge(), total: cartPrice() + deliveryCharge()
+  };
+  let sent = false;
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycbydjvKNlwa9FtT1wyLlsLQ434Ec-YdPRDY86Rl2Jr7GzuZPdxW2p6MfIGHun9qp3-QrNQ/exec", {
+      method: "POST", mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload)
+    });
+    sent = true;
+  } catch(e) { sent = false; }
+  if(sent){
+    $("checkoutForm").style.display = "none";
+    $("doneBox").style.display = "block";
+    cart = {}; renderCart();
+  } else {
+    const copied = await copyText(buildOrderMessage(d));
+    window.open(CONFIG.facebook, "_blank");
+    showToast(copied ? "Order message copied — paste it in Facebook Messenger" : "Please message us on Facebook to complete your order");
+  }
+  btn.disabled = false; renderTotals();
 }
 async function copyOrderOnly(){
   const d = validateForm(); if(!d) return;
