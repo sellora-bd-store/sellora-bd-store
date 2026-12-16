@@ -386,23 +386,23 @@
   <div class="modal-card">
     <div id="checkoutForm">
       <h3>Order with Cash on Delivery</h3>
-      <p class="hint">Fill in your details. Confirm korle order message copy hoye Facebook Page khulbe — Messenger-e paste kore pathiye dilei order complete. Amra confirm kore pathabo.</p>
+      <p class="hint">Fill in your details. When you confirm, your order message will be copied and our Facebook Page will open — paste it in Messenger to complete your order. We will confirm before dispatch.</p>
       <div class="summary" id="orderSummary"></div>
-      <div class="field"><label for="custName">Apnar Naam *</label>
-        <input id="custName" type="text" placeholder="Jemon: Md. Rahim Uddin" autocomplete="name">
-        <p class="err" id="errName">Sothik naam din</p></div>
+      <div class="field"><label for="custName">Full Name *</label>
+        <input id="custName" type="text" placeholder="e.g. Md. Rahim Uddin" autocomplete="name">
+        <p class="err" id="errName">Please enter your full name</p></div>
       <div class="field"><label for="custPhone">Mobile Number *</label>
         <input id="custPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="numeric">
-        <p class="err" id="errPhone">Sothik 11 digit er mobile number din (01 diye shuru)</p></div>
+        <p class="err" id="errPhone">Enter a valid 11-digit mobile number (starting with 01)</p></div>
       <div class="field"><label for="custDistrict">District (Jela) *</label>
         <select id="custDistrict"><option value="">Choose your district</option><option>Bagerhat</option><option>Bandarban</option><option>Barguna</option><option>Barishal</option><option>Bhola</option><option>Bogura</option><option>Brahmanbaria</option><option>Chandpur</option><option>Chapainawabganj</option><option>Chattogram</option><option>Chuadanga</option><option>Cox's Bazar</option><option>Cumilla</option><option>Dhaka</option><option>Dinajpur</option><option>Faridpur</option><option>Feni</option><option>Gaibandha</option><option>Gazipur</option><option>Gopalganj</option><option>Habiganj</option><option>Jamalpur</option><option>Jashore</option><option>Jhalokati</option><option>Jhenaidah</option><option>Joypurhat</option><option>Khagrachhari</option><option>Khulna</option><option>Kishoreganj</option><option>Kurigram</option><option>Kushtia</option><option>Lakshmipur</option><option>Lalmonirhat</option><option>Madaripur</option><option>Magura</option><option>Manikganj</option><option>Meherpur</option><option>Moulvibazar</option><option>Munshiganj</option><option>Mymensingh</option><option>Naogaon</option><option>Narail</option><option>Narayanganj</option><option>Narsingdi</option><option>Natore</option><option>Netrokona</option><option>Nilphamari</option><option>Noakhali</option><option>Pabna</option><option>Panchagarh</option><option>Patuakhali</option><option>Pirojpur</option><option>Rajbari</option><option>Rajshahi</option><option>Rangamati</option><option>Rangpur</option><option>Satkhira</option><option>Shariatpur</option><option>Sherpur</option><option>Sirajganj</option><option>Sunamganj</option><option>Sylhet</option><option>Tangail</option><option>Thakurgaon</option></select>
-        <p class="err" id="errDistrict">District bachai korun</p></div>
+        <p class="err" id="errDistrict">Please choose your district</p></div>
       <div class="field"><label for="custThana">Area / Thana *</label>
-        <input id="custThana" type="text" placeholder="Apnar elaka / thana">
-        <p class="err" id="errThana">Area / thana din</p></div>
+        <input id="custThana" type="text" placeholder="Your area / thana">
+        <p class="err" id="errThana">Please enter your area / thana</p></div>
       <div class="field"><label for="custAddress">Full Address *</label>
         <textarea id="custAddress" rows="3" placeholder="House, road, block or village"></textarea>
-        <p class="err" id="errAddress">Delivery-r jonno puro thikana din</p></div>
+        <p class="err" id="errAddress">Please enter your full delivery address</p></div>
       <div class="field"><label for="custEmail">Email (optional)</label>
         <input id="custEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
       <div class="field"><label>Delivery Area *</label>
@@ -411,20 +411,20 @@
           <div class="area-card" id="areaOutside" onclick="setArea('outside')"><span class="amt">৳130</span><b>Outside Dhaka City</b><span>3-4 days</span></div>
         </div></div>
       <div class="field"><label for="custNote">Note (optional)</label>
-        <input id="custNote" type="text" placeholder="Jemon: bikal e delivery diben"></div>
+        <input id="custNote" type="text" placeholder="e.g. Please deliver in the afternoon"></div>
       <div class="totals" id="orderTotals"></div>
       <div class="modal-actions">
         <button class="confirm-btn" id="confirmBtn" onclick="submitOrder()">Confirm Order</button>
-        <button class="copy-btn" onclick="copyOrderOnly()">Order Message Copy Korun</button>
-        <button class="copy-btn" style="border-color:#e5e7eb;color:#6b7280" onclick="closeCheckout()">Pore Korbo</button>
+        <button class="copy-btn" onclick="copyOrderOnly()">Copy Order Message</button>
+        <button class="copy-btn" style="border-color:#e5e7eb;color:#6b7280" onclick="closeCheckout()">Later</button>
       </div>
     </div>
     <div class="done-box" id="doneBox">
       <div class="tick">✅</div><h3>Order Message Ready!</h3>
-      <p>Order message copy hoyeche ar Facebook Page khola hoyeche.<br>Messenger-e <b>paste</b> kore pathiye din — amra confirm kore dibo.</p>
+      <p>Your order message has been copied and our Facebook Page has opened.<br><b>Paste</b> it in Messenger and send — we will confirm your order.</p>
       <div class="modal-actions">
-        <a class="btn btn-fb" data-link="facebook" href="#" target="_blank" rel="noopener" style="text-align:center">Facebook Page Khulun</a>
-        <button class="copy-btn" onclick="closeCheckout()">Bondho Korun</button>
+        <a class="btn btn-fb" data-link="facebook" href="#" target="_blank" rel="noopener" style="text-align:center">Open Facebook Page</a>
+        <button class="copy-btn" onclick="closeCheckout()">Close</button>
       </div>
     </div>
   </div>
@@ -1001,7 +1001,7 @@ const hasUnknownPrice = () => cartItems().some(x => !x.product.price);
 
 function addToCart(id, silent){
   cart[id] = (cart[id] || 0) + 1; renderCart();
-  if(!silent) showToast("✅ Cart-e add hoyeche: " + PRODUCTS.find(p => p.id === id).name);
+  if(!silent) showToast("✅ Added to cart: " + PRODUCTS.find(p => p.id === id).name);
 }
 function buyNow(id){ addToCart(id, true); openCart(); }
 function changeQty(id, d){ cart[id] = (cart[id] || 0) + d; if(cart[id] <= 0) delete cart[id]; renderCart(); }
@@ -1040,7 +1040,7 @@ const orderLines = () => cartItems().map(({product:p, qty}, i) =>
 function openCheckout(){
   if(!cartItems().length) return;
   closeAll();
-  $("orderSummary").textContent = "🛍️ Apnar Order:\n" + orderLines();
+  $("orderSummary").textContent = "🛍️ Your Order:\n" + orderLines();
   renderTotals();
   $("checkoutForm").style.display = "block";
   $("doneBox").style.display = "none";
@@ -1092,14 +1092,14 @@ async function submitOrder(){
   window.open(CONFIG.facebook, "_blank");
   $("checkoutForm").style.display = "none";
   $("doneBox").style.display = "block";
-  if(!copied) showToast("⚠️ Copy hoyni — order message ta screenshot niye Page-e pathan");
+  if(!copied) showToast("⚠️ Copy failed — please screenshot the order message and send it to our Page");
   cart = {}; renderCart();
 }
 async function copyOrderOnly(){
   const d = validateForm(); if(!d) return;
   showToast(await copyText(buildOrderMessage(d))
-    ? "✅ Order message copy hoyeche — Facebook Messenger-e paste korun"
-    : "⚠️ Copy hoyni, abar try korun");
+    ? "✅ Order message copied — paste it in Facebook Messenger"
+    : "⚠️ Copy failed, please try again");
 }
 
 let toastTimer;
@@ -1189,7 +1189,7 @@ function openProduct(id, toOrder){
 }
 function closeProduct(){ $("detailView").classList.remove("open"); document.body.style.overflow = ""; }
 function detailQtyChange(d){ detailQty = Math.max(1, detailQty + d); $("detailQty").textContent = detailQty; }
-function detailAddCart(){ cart[detailId] = (cart[detailId]||0) + detailQty; renderCart(); showToast("✅ Cart-e add hoyeche"); }
+function detailAddCart(){ cart[detailId] = (cart[detailId]||0) + detailQty; renderCart(); showToast("✅ Added to cart"); }
 function detailBuyNow(){ cart[detailId] = (cart[detailId]||0) + detailQty; renderCart(); closeProduct(); openCheckout(); }
 
 /* Delivery area + totals */
