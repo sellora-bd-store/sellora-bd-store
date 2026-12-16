@@ -242,11 +242,6 @@
     </div>
   </section>
 
-  <section class="section" id="deals">
-    <div class="section-head"><h2>🔥 Trending &amp; Winning</h2><span class="found">Sobcheye beshi bikri howa product</span></div>
-    <div class="deals" id="dealGrid"></div>
-  </section>
-
   <section class="section" id="products">
     <div class="section-head">
       <h2>Sob Product</h2>
@@ -895,7 +890,6 @@ function cardHTML(p){
 }
 
 /* Deals */
-$("dealGrid").innerHTML = [...PRODUCTS].filter(p=>p.badge).slice(0, 8).map(cardHTML).join("");
 
 /* Categories */
 function catCount(id){ return id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === id).length; }
