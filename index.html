@@ -147,8 +147,8 @@
   .nav-badge{position:absolute;top:-3px;right:calc(50% - 24px);background:var(--accent);color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 
   /* Floating help */
-  .help-bubble{position:fixed;right:16px;bottom:92px;z-index:75;display:flex;align-items:flex-end;gap:8px}
-  @media(min-width:861px){.help-bubble{bottom:24px}}
+  .help-bubble{position:fixed;right:16px;bottom:166px;z-index:75;display:flex;align-items:flex-end;gap:8px}
+  @media(min-width:861px){.help-bubble{bottom:98px}}
   .help-text{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:13px 16px;font-weight:700;font-size:14px;line-height:1.55;max-width:230px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
   .help-close{position:absolute;top:-13px;right:52px;width:29px;height:29px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:900}
   .help-btn{width:62px;height:62px;border-radius:19px;border:3px solid var(--ink);background:linear-gradient(140deg,#7c3aed,#db2777);color:#fff;font-size:28px;box-shadow:0 12px 28px rgba(76,29,149,.4);flex-shrink:0}
@@ -238,6 +238,11 @@
   .totals{border-top:1.5px dashed #cbd5e1;margin-top:6px;padding-top:14px;display:grid;gap:10px;font-size:16px}
   .totals .row{display:flex;justify-content:space-between;align-items:center}
   .confirm-btn{width:100%;background:#f97316;color:#fff;border:none;border-radius:13px;padding:17px;font-size:17.5px;font-weight:900;margin-top:16px}
+
+  .btn-wa{background:#25d366;color:#fff}
+  .wa-float{position:fixed;right:16px;bottom:92px;z-index:76;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;text-decoration:none;box-shadow:0 12px 28px rgba(37,211,102,.45)}
+  @media(min-width:861px){.wa-float{bottom:24px}}
+  .wa-order-btn{display:block;text-align:center;width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;font-weight:900;font-size:16px;padding:15px;margin-top:12px;text-decoration:none}
 </style>
 </head>
 <body id="home">
@@ -272,6 +277,7 @@
     <a class="btn-fb" data-link="facebook" href="#" target="_blank" rel="noopener">📘 Facebook Page</a>
     <a class="btn-ig" data-link="instagram" href="#" target="_blank" rel="noopener">📸 Instagram</a>
     <a class="btn-tt" data-link="tiktok" href="#" target="_blank" rel="noopener">🎵 TikTok</a>
+    <a class="btn-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
   </div>
 </aside>
 
@@ -331,11 +337,12 @@
 
   <section class="social" id="contact">
     <h2 style="font-size:28px">Amader Follow Korun</h2>
-    <p>Notun product, offer ar video dekhte Facebook, Instagram ar TikTok-e follow kore rakhun.</p>
+    <p>Notun product, offer ar video dekhte Facebook, Instagram ar TikTok-e follow korun. Order ba jekono proshne WhatsApp-e message korun.</p>
     <div class="social-actions">
       <a class="btn btn-fb" data-link="facebook" href="#" target="_blank" rel="noopener">📘 Facebook Page</a>
       <a class="btn btn-ig" data-link="instagram" href="#" target="_blank" rel="noopener">📸 Instagram @sello_rabd</a>
       <a class="btn btn-tt" data-link="tiktok" href="#" target="_blank" rel="noopener">🎵 TikTok @sellora.bd7</a>
+      <a class="btn btn-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
     </div>
   </section>
 </main>
@@ -350,6 +357,8 @@
     <p>© 2026 Sellora BD. All Rights Reserved.</p>
   </div>
 </footer>
+
+<a class="wa-float" data-link="whatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp e message korun">💬</a>
 
 <!-- Floating help -->
 <div class="help-bubble" id="helpBubble">
@@ -444,7 +453,8 @@
 const CONFIG = {
   facebook:  "https://www.facebook.com/share/1AJ8BphwME/",
   instagram: "https://www.instagram.com/sello_rabd",
-  tiktok:    "https://www.tiktok.com/@sellora.bd7"
+  tiktok:    "https://www.tiktok.com/@sellora.bd7",
+  whatsapp:  "https://wa.me/8801516571552"
 };
 
 const CATEGORIES = [
@@ -1165,7 +1175,8 @@ function openProduct(id, toOrder){
         <button class="add-cart-btn" onclick="detailAddCart()">🛒 Add to cart</button>
       </div>
       <button class="buy-now-btn" onclick="detailBuyNow()">Buy now</button>
-      <a class="fb-order-btn" href="${CONFIG.facebook}" target="_blank" rel="noopener">💬 Order on Facebook</a>
+      <a class="wa-order-btn" href="${CONFIG.whatsapp}?text=${encodeURIComponent('Assalamu Alaikum, ami Sellora BD theke order korte chai: ' + p.name + ' (' + taka(p.price) + ')')}" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+      <a class="fb-order-btn" href="${CONFIG.facebook}" target="_blank" rel="noopener">📘 Order on Facebook</a>
       <div class="delivery-lines">
         <span>✅ Cash on delivery: pay when it arrives</span>
         <span>🚚 1-2 days in Dhaka City (৳70), 3-4 days outside (৳130)</span>
