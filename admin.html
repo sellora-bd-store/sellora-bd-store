@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sellora BD Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f3ff;color:#1e1b4b}
+header{background:linear-gradient(120deg,#2e1065,#6d28d9 70%,#db2777);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:22px}header a{color:#fde68a;font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+.card{background:#fff;border:1.5px solid #e9e4fb;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 6px 20px rgba(76,29,149,.06)}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #ddd6fe;border-radius:11px;font-size:15px;font-family:inherit;margin:5px 0 13px}
+label{font-weight:800;font-size:14px}
+button{background:#6d28d9;color:#fff;border:none;padding:13px 20px;border-radius:11px;font-weight:900;font-size:15px;cursor:pointer}
+button.orange{background:#f97316}button.green{background:#16a34a}button.red{background:#dc2626}button.grey{background:#475569}button:disabled{background:#cbd5e1}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:#fff;color:#4c1d95;border:2px solid #ddd6fe}
+.tabs button.active{background:#6d28d9;color:#fff;border-color:#6d28d9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#faf5ff;border:1.5px solid #e9d5ff;border-radius:14px;padding:16px;text-align:center}
+.stat b{font-size:28px;display:block;color:#6d28d9}
+.prod{display:flex;gap:13px;align-items:center;border:1.5px solid #ede9fe;border-radius:13px;padding:11px;margin-bottom:10px;background:#fff}
+.prod img{width:62px;height:62px;object-fit:cover;border-radius:10px}
+.prod .meta{flex:1;min-width:0}.prod .meta b{display:block;font-size:14.5px;line-height:1.35}
+.prod .meta span{color:#6d28d9;font-weight:800;font-size:13.5px}
+.prod button{padding:9px 13px;font-size:13.5px}
+.order{border:1.5px solid #ede9fe;border-radius:13px;padding:15px;margin-bottom:12px;background:#fff;font-size:14.5px;line-height:1.65}
+.order select{width:auto;margin:6px 0 0;padding:9px 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.msg{padding:13px 16px;border-radius:11px;font-weight:700;margin-bottom:14px;display:none}
+.msg.ok{background:#dcfce7;color:#166534}.msg.err{background:#fee2e2;color:#991b1b}
+small{color:#64748b;line-height:1.6}
+</style></head><body>
+<header><h1>🛍️ Sellora BD Admin Panel</h1><span><a href="./" target="_blank">Website dekho ↗</a> &nbsp; <button class="grey" id="logoutBtn" style="display:none" onclick="logout()">Logout</button></span></header>
+<div class="wrap">
+<div class="msg" id="msg"></div>
+
+<div class="card" id="loginCard">
+<h2>🔐 Admin Login</h2>
+<p><small>GitHub access key (token) diye login koro. Key ta sudhu tomar browser-e thakbe, karo kache jabe na. Key banano: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → Repository: <b>sellora-bd-store</b> → Permissions: <b>Contents: Read and write</b>.</small></p>
+<label>GitHub Access Key</label>
+<input id="tokenInput" type="password" placeholder="github_pat_...">
+<label>Order Panel Key</label>
+<input id="orderKeyInput" type="password" placeholder="Order key (Muse theke nao)">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel" style="display:none">
+<div class="tabs">
+<button data-tab="dash" class="active" onclick="showTab('dash')">📊 Dashboard</button>
+<button data-tab="orders" onclick="showTab('orders')">🛒 Orders</button>
+<button data-tab="products" onclick="showTab('products')">📦 Products</button>
+<button data-tab="settings" onclick="showTab('settings')">⚙️ Settings</button>
+</div>
+
+<section id="tab-dash">
+<div class="card"><h2>Dashboard</h2><div class="stats" id="stats"><p>Loading...</p></div>
+<p style="margin-top:14px"><button onclick="loadOrders()">🔄 Refresh Orders</button></p></div>
+</section>
+
+<section id="tab-orders" style="display:none">
+<div class="card"><h2>🛒 Customer Orders</h2><div id="orderList"><p>Loading...</p></div></div>
+</section>
+
+<section id="tab-products" style="display:none">
+<div class="card"><h2>➕ Notun Product Add</h2>
+<div class="grid2">
+<div><label>Product Name *</label><input id="npName" placeholder="Product er naam"></div>
+<div><label>Price (৳) *</label><input id="npPrice" type="number" placeholder="650"></div>
+<div><label>Old Price (৳, optional)</label><input id="npOld" type="number" placeholder="800"></div>
+<div><label>Category</label><select id="npCat">
+<option value="smart">Smart Gadgets</option><option value="audio">Audio & Gaming</option>
+<option value="kids">Kids Learning</option><option value="home">Home & Lifestyle</option>
+<option value="fashion">Fashion</option></select></div>
+<div><label>Badge</label><select id="npBadge"><option value="">None</option><option>Trending</option><option>Winning</option></select></div>
+<div><label>Product Photo *</label><input id="npPhoto" type="file" accept="image/*"></div>
+</div>
+<button class="green" onclick="addProduct()">Add Product + Website-e Live Koro</button>
+</div>
+<div class="card"><h2>📦 Sob Product (<span id="prodCount">0</span>)</h2>
+<input id="prodSearch" placeholder="🔍 Product khujo..." oninput="renderProducts()">
+<div id="prodList"></div></div>
+</section>
+
+<section id="tab-settings" style="display:none">
+<div class="card"><h2>⚙️ Website Settings</h2>
+<label>WhatsApp Link</label><input id="setWhatsapp">
+<label>Facebook Page Link</label><input id="setFacebook">
+<label>Instagram Link</label><input id="setInstagram">
+<label>TikTok Link</label><input id="setTiktok">
+<div class="grid2">
+<div><label>Delivery Charge — Dhaka (৳)</label><input id="setDelDhaka" type="number"></div>
+<div><label>Delivery Charge — Dhaka-r Baire (৳)</label><input id="setDelOutside" type="number"></div>
+</div>
+<button class="orange" onclick="saveSettings()">Save + Website-e Live Koro</button>
+</div>
+</section>
+</div>
+</div>
+
+<script>
+const REPO = "sellora-bd-store/sellora-bd-store";
+const ORDERS_API = "https://script.google.com/macros/s/AKfycbydjvKNlwa9FtT1wyLlsLQ434Ec-YdPRDY86Rl2Jr7GzuZPdxW2p6MfIGHun9qp3-QrNQ/exec";
+let token = sessionStorage.getItem("sb_token") || "";
+let orderKey = sessionStorage.getItem("sb_order_key") || "";
+let data = {config:{}, products:[]}, fileSha = "", orders = [];
+const $ = id => document.getElementById(id);
+const taka = n => "৳" + Number(n||0).toLocaleString("en-IN");
+function showMsg(t, ok){ const m=$("msg"); m.textContent=t; m.className="msg "+(ok?"ok":"err"); m.style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>m.style.display="none",6000); }
+function showTab(t){ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+  ["dash","orders","products","settings"].forEach(x=>$("tab-"+x).style.display = x===t?"block":"none"); }
+async function gh(path, opts={}){
+  const r = await fetch("https://api.github.com/repos/"+REPO+path, {...opts, headers:{Authorization:"Bearer "+token, Accept:"application/vnd.github+json", ...(opts.headers||{})}});
+  if(!r.ok) throw new Error("GitHub error " + r.status);
+  return r.json();
+}
+async function login(){
+  token = $("tokenInput").value.trim() || token;
+  orderKey = $("orderKeyInput").value.trim() || orderKey;
+  if(!token) return showMsg("GitHub access key dao", false);
+  try{
+    const f = await gh("/contents/products.json");
+    fileSha = f.sha;
+    data = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,"")))));
+    sessionStorage.setItem("sb_token", token); sessionStorage.setItem("sb_order_key", orderKey);
+    $("loginCard").style.display="none"; $("panel").style.display="block"; $("logoutBtn").style.display="inline-block";
+    fillSettings(); renderProducts(); loadOrders();
+    showMsg("✅ Login hoyeche! Admin panel ready.", true);
+  }catch(e){ showMsg("❌ Login hoyni — access key thik ache kina check koro. ("+e.message+")", false); }
+}
+function logout(){ sessionStorage.clear(); location.reload(); }
+async function saveData(commitMsg){
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const r = await gh("/contents/products.json", {method:"PUT", body: JSON.stringify({message:commitMsg, content, sha:fileSha})});
+  fileSha = r.content.sha;
+}
+function fillSettings(){
+  $("setWhatsapp").value = data.config.whatsapp||""; $("setFacebook").value = data.config.facebook||"";
+  $("setInstagram").value = data.config.instagram||""; $("setTiktok").value = data.config.tiktok||"";
+  $("setDelDhaka").value = data.config.deliveryDhaka||70; $("setDelOutside").value = data.config.deliveryOutside||130;
+}
+async function saveSettings(){
+  data.config = {whatsapp:$("setWhatsapp").value.trim(), facebook:$("setFacebook").value.trim(),
+    instagram:$("setInstagram").value.trim(), tiktok:$("setTiktok").value.trim(),
+    deliveryDhaka:Number($("setDelDhaka").value)||70, deliveryOutside:Number($("setDelOutside").value)||130};
+  try{ await saveData("Admin panel: update website settings"); showMsg("✅ Settings save hoyeche — 1 minute-e website-e live hobe.", true); }
+  catch(e){ showMsg("❌ Save hoyni: "+e.message, false); }
+}
+function renderProducts(){
+  const q = ($("prodSearch").value||"").toLowerCase();
+  $("prodCount").textContent = data.products.length;
+  $("prodList").innerHTML = data.products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
+    <div class="prod"><img src="${p.imageUrl}" alt="">
+      <div class="meta"><b>${p.name}</b><span>${taka(p.price)}${p.oldPrice?" · old "+taka(p.oldPrice):""} · ${p.category}${p.badge?" · "+p.badge:""}</span></div>
+      <button onclick="editPrice(${p.id})">✏️ Dam</button>
+      <button class="red" onclick="removeProduct(${p.id})">🗑️ Remove</button>
+    </div>`).join("") || "<p>Kono product pawa jayni.</p>";
+}
+async function editPrice(id){
+  const p = data.products.find(x=>x.id===id);
+  const v = prompt(p.name + "\nNotun dam (৳):", p.price);
+  if(v===null) return;
+  const price = Number(v); if(!price || price<1) return showMsg("Sothik dam dao", false);
+  const old = prompt("Old price (৳, khali rakhle discount thakbe na):", p.oldPrice||"");
+  p.price = price; p.oldPrice = old ? Number(old) : null;
+  try{ await saveData("Admin panel: update price of "+p.name); renderProducts(); showMsg("✅ Dam update hoyeche — 1 minute-e website-e live hobe.", true); }
+  catch(e){ showMsg("❌ Save hoyni: "+e.message, false); }
+}
+async function removeProduct(id){
+  const p = data.products.find(x=>x.id===id);
+  if(!confirm("Sotti remove korba?\n"+p.name)) return;
+  data.products = data.products.filter(x=>x.id!==id);
+  try{ await saveData("Admin panel: remove "+p.name); renderProducts(); showMsg("✅ Product remove hoyeche — website theke chole jabe.", true); }
+  catch(e){ showMsg("❌ Save hoyni: "+e.message, false); }
+}
+function resizePhoto(file){
+  return new Promise((resolve,reject)=>{
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = ()=>{ const c=document.createElement("canvas"); const scale=Math.min(1,480/img.width);
+      c.width=img.width*scale; c.height=img.height*scale;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); resolve(c.toDataURL("image/jpeg",0.82)); };
+    img.onerror = reject; img.src = url;
+  });
+}
+async function addProduct(){
+  const name=$("npName").value.trim(), price=Number($("npPrice").value), photo=$("npPhoto").files[0];
+  if(!name || !price || !photo) return showMsg("Naam, dam ar chobi — 3 tai lagbe", false);
+  try{
+    const imageUrl = await resizePhoto(photo);
+    const id = Math.max(0, ...data.products.map(p=>p.id)) + 1;
+    data.products.unshift({id, name, price, oldPrice: Number($("npOld").value)||null,
+      category:$("npCat").value, badge:$("npBadge").value||null, imageUrl,
+      description:"Cash on Delivery te sara deshe home delivery. Product hate peye taka din."});
+    await saveData("Admin panel: add product "+name);
+    renderProducts(); showMsg("✅ Product add hoyeche — 1 minute-e website-e live hobe.", true);
+    $("npName").value=""; $("npPrice").value=""; $("npOld").value=""; $("npPhoto").value="";
+  }catch(e){ showMsg("❌ Add hoyni: "+e.message, false); }
+}
+async function loadOrders(){
+  if(!orderKey){ $("orderList").innerHTML="<p>Order dekhte Order Panel Key lagbe — logout kore key shoho login koro.</p>"; $("stats").innerHTML="<p>Order key nai.</p>"; return; }
+  try{
+    const r = await fetch(ORDERS_API + "?key=" + encodeURIComponent(orderKey));
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error||"key vul");
+    orders = j.orders || [];
+    renderOrders(); renderStats();
+  }catch(e){ $("orderList").innerHTML="<p>❌ Order load hoyni — key thik ache kina check koro.</p>"; }
+}
+function renderStats(){
+  const today = new Date().toDateString();
+  const delivered = orders.filter(o=>o.status==="Delivered");
+  $("stats").innerHTML = `
+    <div class="stat"><b>${orders.length}</b>Mot Order</div>
+    <div class="stat"><b>${orders.filter(o=>new Date(o.date).toDateString()===today).length}</b>Ajker Order</div>
+    <div class="stat"><b>${orders.filter(o=>o.status==="Pending").length}</b>Pending</div>
+    <div class="stat"><b>${delivered.length}</b>Delivered</div>
+    <div class="stat"><b>${taka(delivered.reduce((s,o)=>s+Number(o.total||0),0))}</b>Delivered Sales</div>
+    <div class="stat"><b>${data.products.length}</b>Website Product</div>`;
+}
+function renderOrders(){
+  $("orderList").innerHTML = orders.length ? orders.slice().reverse().map(o=>`
+    <div class="order">
+      <b>${o.orderId}</b> · ${new Date(o.date).toLocaleString("en-GB")} · <b>${taka(o.total)}</b><br>
+      👤 ${o.name} · 📱 ${o.phone}<br>
+      📍 ${o.district}, ${o.thana} — ${o.address}<br>
+      🛍️ ${o.products}<br>
+      🚚 ${o.deliveryArea} (${taka(o.deliveryCharge)})${o.note?" · 📝 "+o.note:""}<br>
+      <label>Status:</label>
+      <select onchange="setStatus('${o.orderId}', this.value)">
+        ${["Pending","Confirmed","Shipped","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+      </select>
+    </div>`).join("") : "<p>Ekhono kono order ashe ni.</p>";
+}
+async function setStatus(orderId, status){
+  try{
+    await fetch(ORDERS_API, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({action:"updateStatus", key:orderKey, orderId, status})});
+    const o = orders.find(x=>x.orderId===orderId); if(o) o.status=status;
+    renderStats(); showMsg("✅ Status update hoyeche: "+orderId+" → "+status, true);
+  }catch(e){ showMsg("❌ Status update hoyni", false); }
+}
+if(token){ $("tokenInput").value=token; $("orderKeyInput").value=orderKey; login(); }
+</script>
+</body></html>
